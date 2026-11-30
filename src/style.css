@@ -22,7 +22,7 @@
     }
 
     .quiz__title {
-        @apply text-gray-900 mt-1 mb-1 text-base font-medium tracking-tight;
+        @apply text-gray-900 mt-1 mb-1 text-xl font-medium tracking-tight;
     }
 
     .quiz__text {
