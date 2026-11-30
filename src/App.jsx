@@ -1,9 +1,11 @@
 import MainPage from "./pages/MainPage"
+import QuizPage from "./pages/QuizPage"
 import Router from "./Router"
 
 const App = () => {
   const routes = {
-    '/': MainPage,
+    '/quizzes': MainPage,
+    '/quizzes/:id': QuizPage,
     '*': () => <div>404 Страница не найдена</div>
   }
 

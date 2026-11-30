@@ -2,7 +2,7 @@ const Quiz = (props) => {
     const {
         label,
         text,
-        results
+        results,
     } = props
 
     return (

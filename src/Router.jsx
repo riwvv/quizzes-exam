@@ -1,4 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
+
+const matchPath = (path, route) => {
+    const pathParts = path.split('/')
+    const routeParts = route.split('/')
+
+    if (pathParts.length !== routeParts.length) {
+        return null
+    }
+
+    const params = {}
+
+    for (let i = 0; i < routeParts.length; i++) {
+        if (routeParts[i].startsWith(':')){
+            const paramName = routeParts[i].slice(1)
+
+            params[paramName] = pathParts[i]
+        }
+        else if (routeParts[i] !== pathParts[i]) {
+            return null
+        }
+    }
+
+    return params
+}
 
 export const useRoute = () => {
     const [path, setPath] = useState(window.location.pathname)
@@ -20,13 +44,22 @@ export const useRoute = () => {
 
 const Router = (props) => {
     //пути
-    const {routes} = props
+    const { routes } = props
     //актуальный путь
     const path = useRoute()
-    //функционал страницы 404 (если пути нет)
-    const Page = routes[path] ?? routes['*']
+    
+    for (const route in routes) {
+        const params = matchPath(path, route)
 
-    return <Page/>
+        if (params) {
+            const Page = routes[route]
+            return <Page params={params}/>
+        }
+    }
+
+    const NotFound = routes['*']
+
+    return <NotFound />
 }
 
 export default Router
