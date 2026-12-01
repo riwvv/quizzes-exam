@@ -1,15 +1,19 @@
 const Answer = (props) => {
     const {
         text,
-        isCorrect
+        isSelected,
+        onClick
     } = props
     
     return (
-        <div className="answer__field">
+        <button
+            type="button" 
+            className={`answer__field ${isSelected ? 'answer__field__selected' : ''}`}
+            onClick={onClick}>
             <p className="answer__text">
                 {text}
             </p>
-        </div>
+        </button>
     )
 }
 

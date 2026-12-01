@@ -2,6 +2,7 @@ import ProgressBar from "./ProgressBar"
 import { QUIZZES } from "../data/quizzes"
 import QuizItem from "./QuizItem"
 import RouterLink from "./RouterLink"
+import { useState } from "react"
 
 const FormQuiz = (props) => {
     const {
@@ -9,6 +10,16 @@ const FormQuiz = (props) => {
     } = props
     
     const quiz = QUIZZES.find(q => q.id === params.id)
+
+    const [answers, setAnswers] = useState({})
+
+    const handleAnswer = (questionId, answerId) => {
+        setAnswers(prev => ({...prev, [questionId]: answerId}))
+    }
+
+    const answeredCount = quiz.questions.filter(q => answers[q.id] !== undefined).length
+    const total = quiz.questions.length
+    const isFinished = answeredCount === total
 
     return (
         <div className="form">
@@ -18,7 +29,8 @@ const FormQuiz = (props) => {
                         {quiz.title}
                     </h3>
                     <ProgressBar
-                        max={quiz.questions.length}
+                        value={answeredCount}
+                        max={total}
                     />
                     <p className="form__quiz__desc">
                         Ответьте на все вопросы, чтобы увидеть результат
@@ -28,6 +40,8 @@ const FormQuiz = (props) => {
                             key={q.id}
                             text={q.text}
                             answers={q.answers}
+                            selectedAnswerId={answers[q.id]}
+                            onAnswer={(answerId => handleAnswer(q.id, answerId))}
                         />
                     ))}
                 </>

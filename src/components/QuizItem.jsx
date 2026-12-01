@@ -3,7 +3,9 @@ import Answer from "./Answer"
 const QuizItem = (props) => {
     const {
         text,
-        answers
+        answers,
+        selectedAnswerId,
+        onAnswer
     } = props
 
     return (
@@ -15,7 +17,8 @@ const QuizItem = (props) => {
                 <Answer
                     key={a.id}
                     text={a.text}
-                    isCorrect={a.isCorrect}
+                    isSelected={a.id === selectedAnswerId}
+                    onClick={() => onAnswer(a.id)}
                 />
             ))}
         </div>
