@@ -1,5 +1,6 @@
 import ProgressBar from "./ProgressBar"
 import { QUIZZES } from "../data/quizzes"
+import QuizItem from "./QuizItem"
 
 const FormQuiz = (props) => {
     const {
@@ -21,7 +22,13 @@ const FormQuiz = (props) => {
                     <p className="form__quiz__desc">
                         Ответьте на все вопросы, чтобы увидеть результат
                     </p>
-                
+
+                    {quiz.questions.map(q => (
+                        <QuizItem
+                            text={q.text}
+                            answers={q.answers}
+                        />
+                    ))}
                 </>
             )}
         </div>
