@@ -1,6 +1,7 @@
 import ProgressBar from "./ProgressBar"
 import { QUIZZES } from "../data/quizzes"
 import QuizItem from "./QuizItem"
+import RouterLink from "./RouterLink"
 
 const FormQuiz = (props) => {
     const {
@@ -22,15 +23,20 @@ const FormQuiz = (props) => {
                     <p className="form__quiz__desc">
                         Ответьте на все вопросы, чтобы увидеть результат
                     </p>
-
                     {quiz.questions.map(q => (
                         <QuizItem
+                            key={q.id}
                             text={q.text}
                             answers={q.answers}
                         />
                     ))}
                 </>
             )}
+            <RouterLink to='/quizzes'>
+                <p className="back__link">
+                    К темам
+                </p>
+            </RouterLink>
         </div>
     )
 }

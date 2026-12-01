@@ -9,7 +9,7 @@ const Form = () => {
             <p className="form__desc">Выберите тему</p>
 
             {QUIZZES.map(quiz => (
-                <RouterLink to={`/quizzes/${quiz.id}`}>
+                <RouterLink key={quiz.id} to={`/quizzes/${quiz.id}`}>
                     <Quiz
                         label={quiz.title}
                         text={quiz.text}

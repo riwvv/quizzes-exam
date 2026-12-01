@@ -13,6 +13,7 @@ const QuizItem = (props) => {
             </h3>
             {answers.map(a => (
                 <Answer
+                    key={a.id}
                     text={a.text}
                     isCorrect={a.isCorrect}
                 />
