@@ -3,6 +3,7 @@ import { QUIZZES } from "../data/quizzes"
 import QuizItem from "./QuizItem"
 import RouterLink from "./RouterLink"
 import { useState } from "react"
+import QuizResult from "./QuizResult"
 
 const FormQuiz = (props) => {
     const {
@@ -20,6 +21,19 @@ const FormQuiz = (props) => {
     const answeredCount = quiz.questions.filter(q => answers[q.id] !== undefined).length
     const total = quiz.questions.length
     const isFinished = answeredCount === total
+
+    const results = isFinished && quiz.questions.map(q => {
+        const selectedAnswer = q.answers.find(a => a.id === answers[q.id])
+        const correctAnswer = q.answers.find(a => a.isCorrect)
+
+        return {
+            id: crypto.randomUUID(),
+            question: q,
+            selectedAnswer,
+            correctAnswer,
+            isCorrect: selectedAnswer?.isCorrect === true
+        }
+    })
 
     return (
         <div className="form">
@@ -44,6 +58,12 @@ const FormQuiz = (props) => {
                             onAnswer={(answerId => handleAnswer(q.id, answerId))}
                         />
                     ))}
+                    {isFinished && (
+                        <QuizResult
+                            results={results}
+                            total={total}
+                        />
+                    )}
                 </>
             )}
             <RouterLink to='/quizzes'>

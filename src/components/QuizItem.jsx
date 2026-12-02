@@ -27,7 +27,7 @@ const QuizItem = (props) => {
     }
 
     return (
-        <div className="">
+        <div className="mb-5">
             <h3 className="quiz__title">
                 {text}
             </h3>
@@ -53,7 +53,7 @@ const QuizItem = (props) => {
                             Неверно
                         </span>
                         <span className="block">
-                            Правильный вариант: {correctAnswer?.text}
+                            Правильный ответ: {correctAnswer?.text}
                         </span>
                     </div>
                 )

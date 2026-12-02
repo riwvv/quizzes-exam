@@ -54,7 +54,7 @@
     }
 
     .progress__fill {
-        @apply h-full rounded-full bg-green-500 transition-[width] duration-300 ease-out;
+        @apply h-full rounded-full bg-gray-950 transition-[width] duration-300 ease-out;
     }
 
     .back__link {
@@ -67,7 +67,7 @@
 
     .answer__field {
         @apply 
-            w-full text-left border border-gray-300 rounded-2xl shadow-xs shadow-gray-200 px-4 py-2 m-3
+            w-full text-left border border-gray-300 rounded-2xl shadow-xs shadow-gray-200 px-4 py-2 m-3 my-1
             not-disabled:hover:bg-gray-50 not-disabled:hover:border-gray-500 not-disabled:hover:cursor-pointer;
     }
     
@@ -80,7 +80,7 @@
     }
 
     .verdict {
-        @apply w-full rounded-xl px-4 py-2 m-3;
+        @apply w-full rounded-xl px-4 py-2 m-3 my-1;
     }
 
     .verdict__correct {
@@ -89,5 +89,37 @@
 
     .verdict__wrong {
         @apply bg-red-50 text-red-700;
+    }
+
+    .result__line {
+        @apply bg-gray-300 border-none h-px mt-1 mb-3;
+    }
+
+    .result__text {
+        @apply flex w-full justify-center text-xl font-semibold mb-4;
+    }
+
+    .result__score {
+        @apply flex w-full justify-center text-2xl font-semibold my-1;
+    }
+
+    .result__message {
+        @apply flex w-full justify-center text-[16px] font-normal mb-1;
+    }
+
+    .example__field {
+        @apply w-full text-left border border-gray-300 rounded-2xl shadow-xs shadow-gray-200 px-4 py-2 my-2;
+    }
+
+    .example__text {
+        @apply text-gray-900 text-base font-medium;
+    }
+
+    .btn__field {
+        @apply max-w-full w-full flex justify-center bg-gray-950 rounded-lg py-2 my-3;
+    }
+
+    .btn__text {
+        @apply text-gray-50 text-lg font-normal my-0.5;
     }
 }
