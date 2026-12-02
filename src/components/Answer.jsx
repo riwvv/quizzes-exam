@@ -1,18 +1,20 @@
 const Answer = (props) => {
     const {
         text,
-        isSelected,
+        statusClass = '',
+        isDisabled = false,
         onClick
     } = props
     
     return (
         <button
             type="button" 
-            className={`answer__field ${isSelected ? 'answer__field__selected' : ''}`}
+            className={`answer__field ${statusClass}`}
+            disabled={isDisabled}
             onClick={onClick}>
-            <p className="answer__text">
+            <span className="answer__text">
                 {text}
-            </p>
+            </span>
         </button>
     )
 }

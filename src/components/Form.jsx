@@ -15,7 +15,6 @@ const Form = () => {
                         text={quiz.text}
                     />
                 </RouterLink>
-                
             ))}
         </div>
     )

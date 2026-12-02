@@ -60,14 +60,34 @@
     .back__link {
         @apply text-gray-800 underline font-light;
     }
+    
+    .answer__text {
+        @apply text-gray-900 text-base font-medium mt-1 mb-1;
+    }
 
     .answer__field {
         @apply 
             w-full text-left border border-gray-300 rounded-2xl shadow-xs shadow-gray-200 px-4 py-2 m-3
-            hover:bg-gray-50 hover:border-gray-500 hover:cursor-pointer;
+            not-disabled:hover:bg-gray-50 not-disabled:hover:border-gray-500 not-disabled:hover:cursor-pointer;
+    }
+    
+    .answer__field__correct {
+        @apply border-green-500 bg-green-50;
     }
 
-    .answer__text {
-        @apply text-gray-900 text-base font-medium mt-1 mb-1;
+    .answer__field__wrong {
+        @apply border-red-500 bg-red-50;
+    }
+
+    .verdict {
+        @apply w-full rounded-xl px-4 py-2 m-3;
+    }
+
+    .verdict__correct {
+        @apply bg-green-100 text-green-800 font-semibold;
+    }
+
+    .verdict__wrong {
+        @apply bg-red-50 text-red-700;
     }
 }
