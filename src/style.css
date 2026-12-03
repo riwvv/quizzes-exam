@@ -116,7 +116,9 @@
     }
 
     .btn__field {
-        @apply max-w-full w-full flex justify-center bg-gray-950 rounded-lg py-2 my-3;
+        @apply 
+            max-w-full w-full flex justify-center bg-gray-950 rounded-lg py-2 my-3
+            hover:cursor-pointer;
     }
 
     .btn__text {

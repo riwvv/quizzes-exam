@@ -1,8 +1,10 @@
+import { memo } from "react"
 import Answer from "./Answer"
 
 const QuizItem = (props) => {
     const {
         text,
+        questionId,
         answers,
         selectedAnswerId,
         onAnswer
@@ -37,7 +39,7 @@ const QuizItem = (props) => {
                     text={a.text}
                     statusClass={getStatusClass(a)}
                     isDisabled={isAnswered}
-                    onClick={() => onAnswer(a.id)}
+                    onClick={() => onAnswer(questionId, a.id)}
                 />
             ))}
             {isAnswered && (
@@ -62,4 +64,4 @@ const QuizItem = (props) => {
     )
 }
 
-export default QuizItem
+export default memo(QuizItem)

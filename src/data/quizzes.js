@@ -2,7 +2,7 @@ export const QUIZZES = [
     {
         id: 'react',
         title: 'React',
-        text: 'Компаненты, хуки и состояния',
+        text: 'Компоненты, хуки и состояния',
         questions: [
             {
                 id: 1,

@@ -2,7 +2,7 @@ const Quiz = (props) => {
     const {
         label,
         text,
-        results,
+        results
     } = props
 
     return (
@@ -14,7 +14,7 @@ const Quiz = (props) => {
                 {text}
             </p>
             <span className="quiz__res">
-                {results > 0 ? `Лучший результат: ${results}` : "Ещё не проходили"}
+                {results !== null ? `Лучший результат: ${results}` : "Ещё не проходили"}
             </span>
         </div>
     )

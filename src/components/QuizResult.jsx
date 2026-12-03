@@ -1,13 +1,15 @@
-import ButtonReload from "./ButtonReload"
+import ButtonRestart from "./ButtonRestart"
 import Example from "./Example"
 
 const QuizResult = (props) => {
     const {
         results,
-        total
+        correctCount,
+        total,
+        onRestart
     } = props
 
-    const correctCount = results.filter(r => r.isCorrect).length
+    
     const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0
 
     const incorrect = results.filter(r => !r.isCorrect)
@@ -48,7 +50,7 @@ const QuizResult = (props) => {
                 </div>
             )}
             
-            <ButtonReload/>
+            <ButtonRestart onClick={onRestart}/>
         </div>
     )
 }

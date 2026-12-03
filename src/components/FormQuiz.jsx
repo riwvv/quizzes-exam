@@ -2,38 +2,58 @@ import ProgressBar from "./ProgressBar"
 import { QUIZZES } from "../data/quizzes"
 import QuizItem from "./QuizItem"
 import RouterLink from "./RouterLink"
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import QuizResult from "./QuizResult"
+import useQuizResults from "../hooks/useQuizResults"
 
 const FormQuiz = (props) => {
     const {
         params
     } = props
+
+    const {
+        saveQuizResult
+    } = useQuizResults()
     
     const quiz = QUIZZES.find(q => q.id === params.id)
 
     const [answers, setAnswers] = useState({})
+    const questions = quiz?.questions ?? []
 
-    const handleAnswer = (questionId, answerId) => {
-        setAnswers(prev => ({...prev, [questionId]: answerId}))
-    }
+    const answeredCount = questions.filter(q => answers[q.id] !== undefined).length
+    const total = questions.length
+    const isFinished = total > 0 && answeredCount === total
 
-    const answeredCount = quiz.questions.filter(q => answers[q.id] !== undefined).length
-    const total = quiz.questions.length
-    const isFinished = answeredCount === total
-
-    const results = isFinished && quiz.questions.map(q => {
+    const results = isFinished ? questions.map(q => {
         const selectedAnswer = q.answers.find(a => a.id === answers[q.id])
         const correctAnswer = q.answers.find(a => a.isCorrect)
 
         return {
-            id: crypto.randomUUID(),
+            id: q.id,
             question: q,
             selectedAnswer,
             correctAnswer,
             isCorrect: selectedAnswer?.isCorrect === true
         }
-    })
+    }) : []
+
+    const correctCount = results.filter(r => r.isCorrect).length
+
+    const handleAnswer = useCallback((questionId, answerId) => {
+        setAnswers(prev => ({...prev, [questionId]: answerId}))
+    }, [])
+
+    const handleRestart = () => {
+        setAnswers({})
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    useEffect(() => {
+        if (!quiz || !isFinished)
+            return
+
+        saveQuizResult(quiz.id, correctCount)
+    }, [quiz, isFinished, correctCount])
 
     return (
         <div className="form">
@@ -52,16 +72,19 @@ const FormQuiz = (props) => {
                     {quiz.questions.map(q => (
                         <QuizItem
                             key={q.id}
+                            questionId={q.id}
                             text={q.text}
                             answers={q.answers}
                             selectedAnswerId={answers[q.id]}
-                            onAnswer={(answerId => handleAnswer(q.id, answerId))}
+                            onAnswer={handleAnswer}
                         />
                     ))}
                     {isFinished && (
                         <QuizResult
                             results={results}
+                            correctCount={correctCount}
                             total={total}
+                            onRestart={handleRestart}
                         />
                     )}
                 </>

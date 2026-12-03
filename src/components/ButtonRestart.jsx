@@ -1,9 +1,13 @@
-const ButtonReload = () => {
+const ButtonRestart = (props) => {
+    const {
+        onClick
+    } = props
+
     return (
         <button
             className="btn__field"
             type="button"
-            onClick={() => window.location.reload()}>
+            onClick={onClick}>
                 <span className="btn__text">
                     Пройти ещё раз
                 </span>
@@ -11,4 +15,4 @@ const ButtonReload = () => {
     )
 }
 
-export default ButtonReload
+export default ButtonRestart
